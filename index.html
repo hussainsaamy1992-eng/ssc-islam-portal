@@ -610,7 +610,7 @@
   async function loadQuestionBank() {
     const statusEl = document.getElementById('statusText');
 
-    if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL === 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL') {
+    if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL === 'https://script.google.com/macros/s/AKfycbwQ4xn-ZfmwMb4Vq4oJePy72QHVfoi592dNFtIJUNysowwO9W-phZ91jGszEodCLYmZ/exec') {
       statusEl.innerHTML = '<span class="badge badge-warn">Setup Required</span> Paste your Google Apps Script Web App URL into <code>APPS_SCRIPT_URL</code> inside <code>index.html</code>.';
       return;
     }
