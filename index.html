@@ -35,7 +35,7 @@
       font-family: 'Inter', 'Noto Sans Thaana', sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 110px;
+      padding-bottom: 115px;
     }
 
     .thaana {
@@ -138,7 +138,7 @@
 
     .meta-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 12px;
       margin-top: 14px;
     }
@@ -153,7 +153,7 @@
       font-family: inherit;
     }
 
-    .strand-summary { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .strand-summary { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
     .strand-chip {
       background: var(--primary-bg);
       border: 1px solid #c3e2d1;
@@ -164,17 +164,46 @@
       font-weight: 600;
     }
 
+    .part-banner {
+      background: #0f5132;
+      color: #fff;
+      padding: 12px 16px;
+      margin: 24px 0 12px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
     .section-banner {
       background: #e9f2ee;
       border-right: 5px solid var(--primary);
-      padding: 10px 14px;
-      margin: 20px 0 12px;
+      padding: 9px 14px;
+      margin: 16px 0 10px;
       border-radius: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
+    }
+
+    .choice-banner {
+      background: #fff8e6;
+      border: 1px solid #f0d58c;
+      border-right: 5px solid #d97706;
+      color: #78350f;
+      padding: 8px 14px;
+      margin: 12px 0 8px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.9rem;
     }
 
     .slot-list { display: grid; gap: 12px; }
@@ -306,19 +335,8 @@
       font-weight: 600;
     }
 
-    .strict-bar label {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-    }
-
-    .strict-bar input[type="checkbox"] {
-      width: 17px;
-      height: 17px;
-      accent-color: var(--primary);
-      cursor: pointer;
-    }
+    .strict-bar label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    .strict-bar input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--primary); cursor: pointer; }
 
     .modal-filters {
       padding: 14px 18px;
@@ -361,7 +379,7 @@
 
 <header>
   <h1>SSC ISLAM (GR9, GR10)</h1>
-  <p>Question Paper &amp; Marking Scheme Generator — Connected to Q &amp; A BANK (2020–2026)</p>
+  <p>Official SSC Format Question Paper &amp; Marking Scheme Generator (2020–2026 Bank)</p>
 </header>
 
 <div class="container">
@@ -374,18 +392,18 @@
   </div>
 
   <div class="card">
-    <h2>1. Paper &amp; Document Setup</h2>
+    <h2>1. Paper &amp; Cover Page Setup</h2>
     <div class="selector-grid">
       <div class="selector-group">
         <label>Select Paper Format</label>
         <div class="btn-group">
           <button id="btnPaper1" class="toggle-btn" onclick="setPaperType('paper1')">
-            Paper 1
-            <small>Total 30 Questions</small>
+            Paper 1 (ކަރުދާސް 1)
+            <small>30 Questions • 30 Marks</small>
           </button>
           <button id="btnPaper2" class="toggle-btn active" onclick="setPaperType('paper2')">
-            Paper 2
-            <small>Total 25 Questions</small>
+            Paper 2 (ކަރުދާސް 2)
+            <small>25 Questions • 70 Marks</small>
           </button>
         </div>
       </div>
@@ -395,7 +413,7 @@
         <div class="btn-group">
           <button id="btnModeQP" class="toggle-btn active" onclick="setDocMode('qp')">
             Question Paper
-            <small>Questions + Marks + Answer Space</small>
+            <small>SSC Cover + Dotted Answer Lines</small>
           </button>
           <button id="btnModeMS" class="toggle-btn" onclick="setDocMode('ms')">
             Marking Scheme
@@ -407,27 +425,34 @@
 
     <div class="meta-grid">
       <div class="field">
-        <label>School Name (Dhivehi / English)</label>
-        <input id="metaSchool" type="text" value="ސްކޫލްގެ ނަން" dir="auto" />
+        <label>School Name (Dhivehi)</label>
+        <input id="metaSchool" type="text" value="ވިލުފުށީ ސްކޫލް" dir="rtl" />
       </div>
       <div class="field">
-        <label>Exam Title</label>
-        <input id="metaTitle" type="text" value="Mock Exam (2026)" dir="auto" />
+        <label>School Address / Island</label>
+        <input id="metaAddress" type="text" value="ތ. ވިލުފުށި، ދިވެހިރާއްޖެ" dir="rtl" />
+      </div>
+      <div class="field">
+        <label>Exam Title (Dhivehi)</label>
+        <input id="metaTitle" type="text" value="މޮކް އިމްތިޙާނު (2026)" dir="rtl" />
+      </div>
+      <div class="field">
+        <label>Subject Code</label>
+        <input id="metaCode" type="text" value="61" />
       </div>
       <div class="field">
         <label>Grade</label>
         <select id="metaGrade">
-          <option value="ގްރޭޑް 10">Grade 10 (ގްރޭޑް 10)</option>
-          <option value="ގްރޭޑް 9">Grade 9 (ގްރޭޑް 9)</option>
-          <option value="ގްރޭޑް 9 / 10">Grade 9 &amp; 10</option>
+          <option value="10">ގްރޭޑް 10</option>
+          <option value="9">ގްރޭޑް 9</option>
         </select>
       </div>
       <div class="field">
-        <label>Duration</label>
-        <input id="metaDuration" type="text" value="2 ގަޑިއިރު" dir="auto" />
+        <label>Duration (ވަގުތު)</label>
+        <input id="metaDuration" type="text" value="2 ގަޑިއިރު" dir="rtl" />
       </div>
       <div class="field">
-        <label>Exam Date</label>
+        <label>Exam Date (ތާރީޚު)</label>
         <input id="metaDate" type="text" value="27 June 2026" />
       </div>
       <div class="field">
@@ -438,6 +463,10 @@
           <option value="MV Boli">MV Boli</option>
           <option value="Noto Sans Thaana">Noto Sans Thaana</option>
         </select>
+      </div>
+      <div class="field">
+        <label>School Logo / Emblem (Optional PNG/JPG)</label>
+        <input id="metaLogo" type="file" accept="image/png,image/jpeg" onchange="handleLogoUpload(event)" />
       </div>
     </div>
 
@@ -452,7 +481,7 @@
     <div class="totals">
       <span>Paper: <strong id="footerPaperLabel">Paper 2</strong></span>
       <span>Selected: <strong id="footerCount">0 / 25</strong></span>
-      <span>Total Marks: <strong id="footerMarks">0</strong></span>
+      <span>Exam Total: <strong id="footerMarks">0</strong> Marks</span>
     </div>
     <div class="export-buttons">
       <button id="btnGenQP" class="btn btn-primary btn-lg" onclick="generateWord('qp')">
@@ -473,7 +502,6 @@
       <button class="modal-close" onclick="closePicker()">Close ✕</button>
     </div>
 
-    <!-- Strict Paper + Question Number Lock -->
     <div class="strict-bar">
       <label>
         <input id="strictSlotMatch" type="checkbox" checked onchange="resetFilters()" />
@@ -535,11 +563,40 @@
   let currentPaper = 'paper2';
   let currentMode = 'qp';
   let activeSlotIndex = null;
+  let logoBytes = null;
 
   const selections = {
     paper1: new Array(30).fill(null),
     paper2: new Array(25).fill(null)
   };
+
+  // Official SSC Paper 1 & Paper 2 Structural Blueprint (matches your 2026 Mock PDFs)
+  const PAPER1_SECTIONS = [
+    { start: 0, end: 4, titleDv: 'އިސްލާމީ ތާރީޚާއި ޙަޟާރަތު', titleEn: 'Islamic History & Civilization (Q1–Q5)' },
+    { start: 5, end: 11, titleDv: 'އިސްލާމީ ޘަޤާފަތު', titleEn: 'Islamic Culture (Q6–Q12)' },
+    { start: 12, end: 29, titleDv: 'އިސްލާމީ އަޚްލާޤު', titleEn: 'Islamic Akhlaq (Q13–Q30)' }
+  ];
+
+  const PAPER2_GROUPS = [
+    // Part 1: Compulsory (Q1–Q13)
+    { part: 1, strandDv: 'އިސްލާމީ ޢަޤީދާ', strandEn: 'Islamic Creed (Q1–Q3)', indices: [0, 1, 2], pick: 3, instructionDv: '' },
+    { part: 1, strandDv: 'ޙަދީޘް ޢިލްމު', strandEn: 'Hadith Science (Q4–Q6)', indices: [3, 4, 5], pick: 3, instructionDv: '' },
+    { part: 1, strandDv: 'އިސްލާމީ ފިޤުހު', strandEn: 'Islamic Fiqh (Q7–Q13)', indices: [6, 7, 8, 9, 10, 11, 12], pick: 7, instructionDv: '' },
+    // Part 2: Optional / Choice (Q14–Q25)
+    { part: 2, strandDv: 'އިސްލާމީ ޢަޤީދާ', strandEn: 'Aqeedah Choice 1 (Q14–Q15 • Answer 1 of 2)', indices: [13, 14], pick: 1, instructionDv: 'ތިރީގައިވާ ދެ ސުވާލުން އެއް ސުވާލަށް ޖަވާބުދޭށެވެ.' },
+    { part: 2, strandDv: 'އިސްލާމީ ޢަޤީދާ', strandEn: 'Aqeedah Choice 2 (Q16–Q17 • Answer 1 of 2)', indices: [15, 16], pick: 1, instructionDv: 'ތިރީގައިވާ ދެ ސުވާލުން އެއް ސުވާލަށް ޖަވާބުދޭށެވެ.' },
+    { part: 2, strandDv: 'ޙަދީޘް ޢިލްމު', strandEn: 'Hadith Choice (Q18–Q19 • Answer 1 of 2)', indices: [17, 18], pick: 1, instructionDv: 'ތިރީގައިވާ ދެ ސުވާލުން އެއް ސުވާލަށް ޖަވާބުދޭށެވެ.' },
+    { part: 2, strandDv: 'އިސްލާމީ ފިޤުހު', strandEn: 'Fiqh Choice 1 (Q20–Q22 • Answer 2 of 3)', indices: [19, 20, 21], pick: 2, instructionDv: 'ތިރީގައިވާ ތިން ސުވާލުން ދެ ސުވާލަށް ޖަވާބުދޭށެވެ.' },
+    { part: 2, strandDv: 'އިސްލާމީ ފިޤުހު', strandEn: 'Fiqh Choice 2 (Q23–Q25 • Answer 2 of 3)', indices: [22, 23, 24], pick: 2, instructionDv: 'ތިރީގައިވާ ތިން ސުވާލުން ދެ ސުވާލަށް ޖަވާބުދޭށެވެ.' }
+  ];
+
+  function handleLogoUpload(e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) { logoBytes = null; return; }
+    const reader = new FileReader();
+    reader.onload = () => { logoBytes = new Uint8Array(reader.result); };
+    reader.readAsArrayBuffer(file);
+  }
 
   function restoreSavedState() {
     try {
@@ -565,8 +622,6 @@
       .replace(/"/g, '&quot;');
   }
 
-  // Extract Paper (paper1 / paper2) and Question Number (1..30) from questionNo
-  // Example: "SSC 2022 - Paper 1 | 4 ވަނަ ސުވާލު" => { paper: 'paper1', qNum: 4 }
   function parseQuestionMeta(q) {
     const raw = String(q.questionNo || '');
     const normalized = raw.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
@@ -628,6 +683,8 @@
     currentPaper = type;
     document.getElementById('btnPaper1').classList.toggle('active', type === 'paper1');
     document.getElementById('btnPaper2').classList.toggle('active', type === 'paper2');
+    // Auto-update standard SSC duration when switching paper
+    document.getElementById('metaDuration').value = type === 'paper1' ? '1 ގަޑިއިރު' : '2 ގަޑިއިރު';
     renderSlots();
   }
 
@@ -645,76 +702,146 @@
     renderSlots();
   }
 
+  // Compute accurate exam marks (handles Paper 2 choice rules so total = 70)
+  function computePaperBreakdown() {
+    const list = selections[currentPaper];
+    if (currentPaper === 'paper1') {
+      const rows = PAPER1_SECTIONS.map(sec => {
+        let sum = 0;
+        for (let i = sec.start; i <= sec.end; i++) {
+          if (list[i]) sum += Number(list[i].marks) || 0;
+        }
+        return { name: sec.titleDv, marks: sum };
+      });
+      const total = rows.reduce((acc, r) => acc + r.marks, 0);
+      return { rows, total };
+    } else {
+      const strandOrder = ['އިސްލާމީ ޢަޤީދާ', 'ޙަދީޘް ޢިލްމު', 'އިސްލާމީ ފިޤުހު'];
+      const map = { 'އިސްލާމީ ޢަޤީދާ': 0, 'ޙަދީޘް ޢިލްމު': 0, 'އިސްލާމީ ފިޤުހު': 0 };
+
+      PAPER2_GROUPS.forEach(grp => {
+        const marksList = grp.indices
+          .map(idx => list[idx] ? (Number(list[idx].marks) || 0) : 0)
+          .filter(m => m > 0)
+          .sort((a, b) => b - a);
+
+        // Sum top `grp.pick` marks so optional choices don't double-count
+        const effective = marksList.slice(0, grp.pick).reduce((a, b) => a + b, 0);
+        map[grp.strandDv] += effective;
+      });
+
+      const rows = strandOrder.map(name => ({ name, marks: map[name] }));
+      const total = rows.reduce((acc, r) => acc + r.marks, 0);
+      return { rows, total };
+    }
+  }
+
+  function renderSlotCard(i, q) {
+    let html = `
+      <div class="slot-card ${q ? 'filled' : ''}">
+        <div class="slot-header">
+          <div class="slot-title">
+            <span>Question ${i + 1} (${i + 1} ވަނަ ސުވާލު)</span>
+            ${q ? `<span class="badge badge-success">${q.marks} Marks</span>` : `<span class="badge badge-warn">Not Selected</span>`}
+          </div>
+          <div class="slot-actions">
+            <button class="btn btn-primary" onclick="openPicker(${i})">
+              ${q ? 'Change Question' : '+ Select Question'}
+            </button>
+            ${q ? `<button class="btn btn-danger" onclick="removeSlot(${i})">Remove</button>` : ''}
+          </div>
+        </div>`;
+
+    if (q) {
+      html += `
+        <div class="slot-body">
+          <div class="slot-meta">
+            <span><strong>${escapeHtml(q.grade)}</strong></span>
+            <span>| ${escapeHtml(q.strand)}</span>
+            ${q.questionNo ? `<span>| ${escapeHtml(q.questionNo)}</span>` : ''}
+          </div>
+          <div class="thaana">${escapeHtml(q.question)}</div>
+          ${currentMode === 'ms' ? `
+            <div class="answer-box">
+              <div class="answer-label">Marking Scheme / Answer:</div>
+              <div class="thaana">${escapeHtml(q.answer || '(No answer text in sheet)')}</div>
+              ${q.outcomeNote ? `<div class="thaana" style="font-size:0.85rem; color:#475569; margin-top:6px;">ނޯޓު: ${escapeHtml(q.outcomeNote)}</div>` : ''}
+            </div>
+          ` : ''}
+        </div>`;
+    }
+    html += `</div>`;
+    return html;
+  }
+
   function renderSlots() {
     const list = selections[currentPaper];
     const container = document.getElementById('slotsContainer');
     let html = '';
 
-    for (let i = 0; i < list.length; i++) {
-      if (currentPaper === 'paper2' && i === 0) {
-        html += `
-          <div class="section-banner">
-            <strong>Part 1: Compulsory Questions (Q1 – Q13)</strong>
-            <span class="thaana" style="font-weight:700;">ފުރަތަމަބައި - މަޖުބޫރު ސުވާލު</span>
-          </div>
-          <div class="slot-list">`;
-      }
-      if (currentPaper === 'paper2' && i === 13) {
-        html += `</div>
-          <div class="section-banner">
-            <strong>Part 2: Optional / Choice Questions (Q14 – Q25)</strong>
-            <span class="thaana" style="font-weight:700;">ދެވަނަ ބައި - އިޚްތިޔާރީ ސުވާލު</span>
-          </div>
-          <div class="slot-list">`;
-      }
-      if (currentPaper === 'paper1' && i === 0) {
-        html += `
-          <div class="section-banner">
-            <strong>Paper 1 Questions (Q1 – Q30)</strong>
-            <span class="thaana" style="font-weight:700;">ކަރުދާސް 1 - ސުވާލުތައް</span>
-          </div>
-          <div class="slot-list">`;
-      }
-
-      const q = list[i];
+    if (currentPaper === 'paper1') {
       html += `
-        <div class="slot-card ${q ? 'filled' : ''}">
-          <div class="slot-header">
-            <div class="slot-title">
-              <span>Question ${i + 1}</span>
-              ${q ? `<span class="badge badge-success">${q.marks} Marks</span>` : `<span class="badge badge-warn">Not Selected</span>`}
-            </div>
-            <div class="slot-actions">
-              <button class="btn btn-primary" onclick="openPicker(${i})">
-                ${q ? 'Change Question' : '+ Select Question'}
-              </button>
-              ${q ? `<button class="btn btn-danger" onclick="removeSlot(${i})">Remove</button>` : ''}
-            </div>
-          </div>`;
+        <div class="part-banner">
+          <strong>Paper 1 — Compulsory Questions (Q1 – Q30)</strong>
+          <span class="thaana" style="font-weight:700;">ތިރީގައިވާ ސުވާލުތަކަށް ޖަވާބުދޭށެވެ.</span>
+        </div>`;
 
-      if (q) {
+      PAPER1_SECTIONS.forEach(sec => {
         html += `
-          <div class="slot-body">
-            <div class="slot-meta">
-              <span><strong>${escapeHtml(q.grade)}</strong></span>
-              <span>| ${escapeHtml(q.strand)}</span>
-              ${q.questionNo ? `<span>| ${escapeHtml(q.questionNo)}</span>` : ''}
-            </div>
-            <div class="thaana">${escapeHtml(q.question)}</div>
-            ${currentMode === 'ms' ? `
-              <div class="answer-box">
-                <div class="answer-label">Marking Scheme / Answer:</div>
-                <div class="thaana">${escapeHtml(q.answer || '(No answer text in sheet)')}</div>
-                ${q.outcomeNote ? `<div class="thaana" style="font-size:0.85rem; color:#475569; margin-top:6px;">ނޯޓު: ${escapeHtml(q.outcomeNote)}</div>` : ''}
-              </div>
-            ` : ''}
-          </div>`;
-      }
+          <div class="section-banner">
+            <strong>${sec.titleEn}</strong>
+            <span class="thaana" style="font-weight:700;">${sec.titleDv}</span>
+          </div>
+          <div class="slot-list">`;
+        for (let i = sec.start; i <= sec.end; i++) {
+          html += renderSlotCard(i, list[i]);
+        }
+        html += `</div>`;
+      });
+    } else {
+      let part1Rendered = false;
+      let part2Rendered = false;
 
-      html += `</div>`;
+      PAPER2_GROUPS.forEach(grp => {
+        if (grp.part === 1 && !part1Rendered) {
+          html += `
+            <div class="part-banner">
+              <strong>Part 1: Compulsory Questions (Q1 – Q13)</strong>
+              <span class="thaana" style="font-weight:700;">ފުރަތަމަބައި - މަޖުބޫރު ސުވާލު</span>
+            </div>`;
+          part1Rendered = true;
+        }
+        if (grp.part === 2 && !part2Rendered) {
+          html += `
+            <div class="part-banner">
+              <strong>Part 2: Optional / Choice Questions (Q14 – Q25)</strong>
+              <span class="thaana" style="font-weight:700;">ދެވަނަބައި - އިޚްތިޔާރީ ސުވާލު</span>
+            </div>`;
+          part2Rendered = true;
+        }
+
+        html += `
+          <div class="section-banner">
+            <strong>${grp.strandEn}</strong>
+            <span class="thaana" style="font-weight:700;">${grp.strandDv}</span>
+          </div>`;
+
+        if (grp.instructionDv) {
+          html += `
+            <div class="choice-banner">
+              <span>Choice Rule (Answer ${grp.pick} of ${grp.indices.length})</span>
+              <span class="thaana" style="font-weight:700;">${grp.instructionDv}</span>
+            </div>`;
+        }
+
+        html += `<div class="slot-list">`;
+        grp.indices.forEach(idx => {
+          html += renderSlotCard(idx, list[idx]);
+        });
+        html += `</div>`;
+      });
     }
 
-    html += `</div>`;
     container.innerHTML = html;
     updateSummary();
   }
@@ -727,35 +854,21 @@
 
   function updateSummary() {
     const list = selections[currentPaper];
-    let count = 0;
-    let totalMarks = 0;
-    const strandMarks = {};
-
-    list.forEach(q => {
-      if (!q) return;
-      count++;
-      totalMarks += Number(q.marks) || 0;
-      const s = q.strand || 'Other';
-      strandMarks[s] = (strandMarks[s] || 0) + (Number(q.marks) || 0);
-    });
+    const count = list.filter(Boolean).length;
+    const breakdown = computePaperBreakdown();
 
     document.getElementById('footerPaperLabel').textContent = currentPaper === 'paper1' ? 'Paper 1' : 'Paper 2';
     document.getElementById('footerCount').textContent = `${count} / ${list.length}`;
-    document.getElementById('footerMarks').textContent = totalMarks;
+    document.getElementById('footerMarks').textContent = breakdown.total;
 
     const summaryDiv = document.getElementById('strandSummary');
-    const entries = Object.entries(strandMarks);
-    if (entries.length === 0) {
-      summaryDiv.innerHTML = '<span style="font-size:0.85rem; color:var(--muted);">No questions selected yet. Click "+ Select Question" on any slot below.</span>';
-    } else {
-      summaryDiv.innerHTML = entries
-        .map(([strand, m]) => `<span class="strand-chip thaana">${escapeHtml(strand)}: ${m} މާކުސް</span>`)
-        .join('');
-    }
+    summaryDiv.innerHTML = breakdown.rows
+      .map(r => `<span class="strand-chip thaana">${escapeHtml(r.name)}: ${r.marks} މާކްސް</span>`)
+      .join('');
   }
 
   // =========================================================================
-  // QUESTION PICKER MODAL (STRICT PAPER + QUESTION NUMBER FILTERING)
+  // QUESTION PICKER MODAL (STRICT PAPER + QUESTION NUMBER LOCK)
   // =========================================================================
   function getSlotBaseQuestions() {
     const strict = document.getElementById('strictSlotMatch').checked;
@@ -775,7 +888,6 @@
     const pName = currentPaper === 'paper1' ? 'Paper 1' : 'Paper 2';
     const qNum = slotIndex + 1;
 
-    // Reset all filter dropdowns and strictly lock to this Paper + Question Number
     ['filterGrade', 'filterStrand', 'filterTopic', 'filterOutcome', 'filterIndicator', 'filterYear', 'filterMarks', 'filterSearch']
       .forEach(id => document.getElementById(id).value = '');
 
@@ -793,9 +905,7 @@
     activeSlotIndex = null;
   }
 
-  function uniqueSorted(arr) {
-    return [...new Set(arr.filter(Boolean))].sort();
-  }
+  function uniqueSorted(arr) { return [...new Set(arr.filter(Boolean))].sort(); }
 
   function fillSelect(id, options, defaultLabel) {
     const el = document.getElementById(id);
@@ -894,7 +1004,7 @@
       const qNum = activeSlotIndex !== null ? activeSlotIndex + 1 : '';
       const strict = document.getElementById('strictSlotMatch').checked;
       listEl.innerHTML = strict
-        ? `<p style="text-align:center; color:var(--muted); padding:24px;">No questions found in the sheet matching <strong>${pName} — Question ${qNum}</strong>.<br/><small>If you want to choose from other question numbers, uncheck the box at the top.</small></p>`
+        ? `<p style="text-align:center; color:var(--muted); padding:24px;">No questions found in the sheet matching <strong>${pName} — Question ${qNum}</strong>.<br/><small>Uncheck the top box if you want to select from other question numbers.</small></p>`
         : '<p style="text-align:center; color:var(--muted); padding:24px;">No questions match these filters.</p>';
       return;
     }
@@ -941,52 +1051,71 @@
   }
 
   // =========================================================================
-  // WORD (.DOCX) GENERATOR — FULL RTL + THAANA/ARABIC SUPPORT
+  // OFFICIAL SSC STYLE WORD (.DOCX) GENERATOR
+  // Matches QP MOCK PAPER 1 & PAPER 2 Layout (RTL, Cover, Tables, Headers/Footers)
   // =========================================================================
   async function generateWord(type) {
     const list = selections[currentPaper];
-    const selectedEntries = list
-      .map((q, idx) => ({ num: idx + 1, q }))
-      .filter(entry => entry.q !== null);
+    const hasAny = list.some(Boolean);
 
-    if (selectedEntries.length === 0) {
+    if (!hasAny) {
       alert('Please select at least one question before generating the Word file.');
       return;
     }
 
     const {
       Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell,
-      WidthType, AlignmentType
+      WidthType, AlignmentType, BorderStyle, Header, Footer, PageNumber,
+      ImageRun, ShadingType, VerticalAlign, PageBreak
     } = window.docx;
 
-    const font = document.getElementById('metaFont').value || 'Faruma';
-    const school = document.getElementById('metaSchool').value.trim() || 'ސްކޫލްގެ ނަން';
-    const examTitle = document.getElementById('metaTitle').value.trim() || 'Mock Exam (2026)';
-    const grade = document.getElementById('metaGrade').value;
-    const duration = document.getElementById('metaDuration').value.trim();
+    const fontName = document.getElementById('metaFont').value || 'Faruma';
+    const school = document.getElementById('metaSchool').value.trim() || 'ވިލުފުށީ ސްކޫލް';
+    const address = document.getElementById('metaAddress').value.trim() || 'ތ. ވިލުފުށި، ދިވެހިރާއްޖެ';
+    const examTitle = document.getElementById('metaTitle').value.trim() || 'މޮކް އިމްތިޙާނު (2026)';
+    const subjectCode = document.getElementById('metaCode').value.trim() || '61';
+    const gradeNum = document.getElementById('metaGrade').value || '10';
+    const duration = document.getElementById('metaDuration').value.trim() || (currentPaper === 'paper1' ? '1 ގަޑިއިރު' : '2 ގަޑިއިރު');
     const examDate = document.getElementById('metaDate').value.trim();
-    const paperLabel = currentPaper === 'paper1' ? 'ކަރުދާސް 1' : 'ކަރުދާސް 2';
+
+    const paperNum = currentPaper === 'paper1' ? '1' : '2';
+    const paperLabel = `ކަރުދާސް ${paperNum}`;
     const isMS = type === 'ms';
+    const breakdown = computePaperBreakdown();
+    const totalMarks = breakdown.total;
+    const totalQCount = currentPaper === 'paper1' ? 30 : 25;
 
-    const totalMarks = selectedEntries.reduce((sum, e) => sum + (Number(e.q.marks) || 0), 0);
+    // Complex Script (cs) font object so Microsoft Word strictly applies Faruma/Thaana
+    const csFont = { name: fontName, ascii: fontName, hAnsi: fontName, cs: fontName };
 
-    const strandTotals = {};
-    selectedEntries.forEach(e => {
-      const s = e.q.strand || 'އެހެނިހެން';
-      strandTotals[s] = (strandTotals[s] || 0) + (Number(e.q.marks) || 0);
-    });
+    const thinBorder = { style: BorderStyle.SINGLE, size: 6, color: '000000' };
+    const allThinBorders = { top: thinBorder, bottom: thinBorder, left: thinBorder, right: thinBorder };
+    const noBorders = {
+      top: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
+      bottom: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
+      left: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
+      right: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' }
+    };
 
     function rtlPara(text, opts = {}) {
       return new Paragraph({
         bidirectional: true,
         alignment: opts.align || AlignmentType.RIGHT,
-        spacing: { before: opts.before || 40, after: opts.after || 100 },
+        pageBreakBefore: !!opts.pageBreakBefore,
+        keepNext: !!opts.keepNext,
+        spacing: {
+          before: opts.before !== undefined ? opts.before : 40,
+          after: opts.after !== undefined ? opts.after : 80,
+          line: opts.line || 300
+        },
+        border: opts.border,
         children: [
           new TextRun({
             text: String(text || ''),
-            font: font,
+            font: csFont,
             size: opts.size || 24,
             bold: !!opts.bold,
+            underline: opts.underline ? {} : undefined,
             color: opts.color || '000000',
             rightToLeft: true
           })
@@ -996,77 +1125,277 @@
 
     function rtlMultiLine(text, opts = {}) {
       const lines = String(text || '').split(/\r?\n/);
-      return lines.map(line => rtlPara(line, { ...opts, before: 20, after: 60 }));
+      return lines.map(line => rtlPara(line, { ...opts, before: 20, after: 50 }));
+    }
+
+    // Crisp full-width dotted writing line (uses paragraph bottom dotted border so it never wraps)
+    function dottedAnswerLine() {
+      return new Paragraph({
+        bidirectional: true,
+        alignment: AlignmentType.RIGHT,
+        spacing: { before: 180, after: 120 },
+        border: {
+          bottom: { style: BorderStyle.DOTTED, size: 8, color: '444444', space: 4 }
+        },
+        children: [new TextRun({ text: ' ', font: csFont, size: 20, rightToLeft: true })]
+      });
     }
 
     function makeCell(text, opts = {}) {
       return new TableCell({
         width: opts.width ? { size: opts.width, type: WidthType.PERCENTAGE } : undefined,
-        shading: opts.fill ? { fill: opts.fill } : undefined,
-        margins: { top: 80, bottom: 80, left: 120, right: 120 },
-        children: [rtlPara(text, { bold: opts.bold, align: opts.align || AlignmentType.RIGHT, size: opts.size || 22, after: 0 })]
+        columnSpan: opts.colSpan || 1,
+        verticalAlign: VerticalAlign.CENTER,
+        borders: opts.borders || allThinBorders,
+        shading: opts.fill ? { fill: opts.fill, type: ShadingType.CLEAR, color: 'auto' } : undefined,
+        margins: { top: 80, bottom: 80, left: 110, right: 110 },
+        children: [
+          rtlPara(text, {
+            bold: opts.bold,
+            align: opts.align || AlignmentType.RIGHT,
+            size: opts.size || 22,
+            before: 0,
+            after: 0,
+            line: 260
+          })
+        ]
       });
     }
 
+    // Section Heading Box (matches shaded SSC strand header)
+    function strandHeadingBox(titleDv) {
+      return new Table({
+        width: { size: 100, type: WidthType.PERCENTAGE },
+        visuallyRightToLeft: true,
+        rows: [
+          new TableRow({
+            children: [
+              makeCell(titleDv, {
+                width: 100,
+                bold: true,
+                size: 26,
+                fill: 'E6E6E6',
+                align: AlignmentType.RIGHT
+              })
+            ]
+          })
+        ]
+      });
+    }
+
+    // Choice Instruction Banner (for Paper 2 Part 2)
+    function choiceInstructionPara(textDv) {
+      return rtlPara(textDv, {
+        bold: true,
+        underline: true,
+        size: 24,
+        before: 180,
+        after: 100,
+        keepNext: true
+      });
+    }
+
+    // Render one Question Block (QP or MS)
+    function pushQuestionBlock(childrenArr, qNum, q) {
+      // Question Number Heading (e.g., "1 ވަނަ ސުވާލު")
+      const headingText = isMS && q.questionNo
+        ? `${qNum} ވަނަ ސުވާލު   [${q.questionNo}]`
+        : `${qNum} ވަނަ ސުވާލު`;
+
+      childrenArr.push(rtlPara(headingText, {
+        bold: true,
+        underline: true,
+        size: 24,
+        before: 180,
+        after: 60,
+        keepNext: true
+      }));
+
+      // Question Text
+      rtlMultiLine(q.question, { size: 24 }).forEach(p => childrenArr.push(p));
+
+      // Marks aligned on the LEFT margin: "(X މާކްސް)"
+      childrenArr.push(rtlPara(`(${q.marks} މާކްސް)`, {
+        align: AlignmentType.LEFT,
+        bold: true,
+        size: 22,
+        before: 20,
+        after: 60
+      }));
+
+      if (!isMS) {
+        // Dotted answer lines scaled to SSC marks
+        const m = Number(q.marks) || 1;
+        let lineCount = 2;
+        if (m === 1) lineCount = 2;
+        else if (m === 2) lineCount = 4;
+        else if (m === 3) lineCount = 5;
+        else if (m === 4) lineCount = 6;
+        else if (m === 5) lineCount = 8;
+        else if (m >= 6) lineCount = 10;
+
+        for (let l = 0; l < lineCount; l++) {
+          childrenArr.push(dottedAnswerLine());
+        }
+      } else {
+        // Marking Scheme Box: Answer + Outcome Note
+        const msParas = [
+          rtlPara('ޖަވާބު / މާކިންގ ސްކީމް:', { bold: true, size: 22, color: '0D47A1', before: 20, after: 40 })
+        ];
+        rtlMultiLine(q.answer || '(ޖަވާބު ޝީޓުގައި ނެތް)', { size: 22, color: '111827' }).forEach(p => msParas.push(p));
+        if (q.outcomeNote) {
+          msParas.push(rtlPara(`ފާހަގަ / ނޯޓު: ${q.outcomeNote}`, { size: 20, color: '475569', before: 60, after: 20 }));
+        }
+
+        childrenArr.push(new Table({
+          width: { size: 100, type: WidthType.PERCENTAGE },
+          visuallyRightToLeft: true,
+          rows: [
+            new TableRow({
+              children: [
+                new TableCell({
+                  width: { size: 100, type: WidthType.PERCENTAGE },
+                  borders: {
+                    top: { style: BorderStyle.SINGLE, size: 4, color: 'CBD5E1' },
+                    bottom: { style: BorderStyle.SINGLE, size: 4, color: 'CBD5E1' },
+                    left: { style: BorderStyle.SINGLE, size: 4, color: 'CBD5E1' },
+                    right: { style: BorderStyle.SINGLE, size: 18, color: '0D6EFD' }
+                  },
+                  shading: { fill: 'F8FAFC', type: ShadingType.CLEAR, color: 'auto' },
+                  margins: { top: 80, bottom: 80, left: 140, right: 140 },
+                  children: msParas
+                })
+              ]
+            })
+          ]
+        }));
+      }
+    }
+
+    // =========================================================================
+    // BUILD PAGE 1: OFFICIAL SSC COVER PAGE
+    // =========================================================================
     const children = [];
 
-    children.push(rtlPara(school, { align: AlignmentType.CENTER, bold: true, size: 32, after: 60 }));
-    children.push(rtlPara(`${examTitle} — ${isMS ? 'މާކިންގ ސްކީމް (Marking Scheme)' : 'ސުވާލު ކަރުދާސް (Question Paper)'}`, {
-      align: AlignmentType.CENTER, bold: true, size: 28, color: isMS ? '0D6EFD' : '0F5132', after: 60
+    // Top Code & School Logo Row
+    children.push(rtlPara(`${subjectCode}`, { align: AlignmentType.LEFT, bold: true, size: 26, before: 0, after: 40 }));
+
+    if (logoBytes) {
+      children.push(new Paragraph({
+        alignment: AlignmentType.CENTER,
+        spacing: { before: 0, after: 80 },
+        children: [
+          new ImageRun({
+            data: logoBytes,
+            transformation: { width: 85, height: 85 }
+          })
+        ]
+      }));
+    }
+
+    children.push(rtlPara(school, { align: AlignmentType.CENTER, bold: true, size: 34, before: 20, after: 30 }));
+    children.push(rtlPara(address, { align: AlignmentType.CENTER, size: 22, before: 0, after: 100 }));
+
+    children.push(rtlPara(examTitle, { align: AlignmentType.CENTER, bold: true, size: 30, before: 40, after: 40 }));
+    children.push(rtlPara(
+      isMS
+        ? `އިސްލާމީ ތަރުބިޔަތު - ގްރޭޑް ${gradeNum}  (${paperLabel} — މާކިންގ ސްކީމް)`
+        : `އިސްލާމީ ތަރުބިޔަތު - ގްރޭޑް ${gradeNum}`,
+      { align: AlignmentType.CENTER, bold: true, size: 26, color: isMS ? '0D47A1' : '000000', before: 0, after: 160 }
+    ));
+
+    // Student & Exam Metadata Table (RTL)
+    const metaRows = [];
+    if (!isMS) {
+      metaRows.push(new TableRow({
+        children: [
+          makeCell('ނަން:', { width: 60, bold: true }),
+          makeCell('އިންޑެކްސް ނަންބަރު:', { width: 40, bold: true, colSpan: 2 })
+        ]
+      }));
+    }
+    metaRows.push(new TableRow({
+      children: [
+        makeCell('މާއްދާ: އިސްލާމީ ތަރުބިޔަތު', { width: 40, bold: true, fill: 'F2F2F2' }),
+        makeCell(`${paperLabel}`, { width: 30, bold: true, align: AlignmentType.CENTER, fill: 'F2F2F2' }),
+        makeCell(isMS ? `ގްރޭޑް: ${gradeNum}` : `ގްރޭޑް: ${gradeNum}   |   ކްލާސް:`, { width: 30, bold: true, fill: 'F2F2F2' })
+      ]
     }));
-    children.push(rtlPara(`މާއްދާ: އިސްލާމީ ތަރުބިޔަތު  |  ${paperLabel}  |  ${grade}`, {
-      align: AlignmentType.CENTER, bold: true, size: 24, after: 60
-    }));
-    children.push(rtlPara(`ވަގުތު: ${duration}  |  ޖުމްލަ މާކުސް: ${totalMarks}  |  ތާރީޚު: ${examDate}`, {
-      align: AlignmentType.CENTER, size: 22, after: 180
+    metaRows.push(new TableRow({
+      children: [
+        makeCell(`ވަގުތު: ${duration}`, { width: 40, bold: true }),
+        makeCell(`ޖުމްލަ މާކްސް: ${totalMarks}`, { width: 30, bold: true, align: AlignmentType.CENTER }),
+        makeCell(`ތާރީޚު: ${examDate}`, { width: 30, bold: true })
+      ]
     }));
 
+    children.push(new Table({
+      width: { size: 100, type: WidthType.PERCENTAGE },
+      visuallyRightToLeft: true,
+      rows: metaRows
+    }));
+
+    children.push(rtlPara('', { after: 120 }));
+
+    // Official SSC Instructions Box (Question Paper only)
     if (!isMS) {
+      const instructionParas = [
+        rtlPara('ޖަވާބުދޭން ފަށާނީ މި އިރުޝާދުތައް ކިޔުމަށްފަހުގައެވެ.', { bold: true, underline: true, size: 24, before: 40, after: 80 }),
+        rtlPara('•  ކޮންމެ ސުވާލެއްގައި އެސުވާލަކަށް ޖަވާބުދޭން އިރުޝާދު ދީފައިވާގޮތަށް ޖަވާބުދޭށެވެ.', { size: 22, before: 20, after: 40 }),
+        rtlPara('•  ކޮންމެ ސުވާލަކަށް ވެސް ޖަވާބުދޭނީ މިކަރުދާހުގައި ޖަވާބުލިޔަން ދޫކޮށްފައި އޮންނަ ބައިގައެވެ.', { size: 22, before: 20, after: 40 }),
+        rtlPara('•  ކަނޑައެޅިފައިވާ ބައިގައި ޖަވާބު ނުލިޔެވިއްޖެނަމަ، ސުވާލު ނަންބަރު ނުވަތަ ސުވާލުގެ އަކުރު ޖެހުމަށްފަހު އިތުރު ގަނޑެއްގައި ލިޔަމުން ގެންދާށެވެ.', { size: 22, before: 20, after: 40 }),
+        rtlPara('•  ޖަވާބުދޭނީ ކަޅު ނުވަތަ ނޫކުލައިގެ ދެލިންލިޔެވޭ ދެލި ނުފޭދޭ ގަލަމަކުންނެވެ.', { size: 22, before: 20, after: 60 }),
+        rtlPara(`(މި ކަރުދާހުގައި ޖުމްލަ ${totalQCount} ސުވާލު ހިމެނެއެވެ.)`, { align: AlignmentType.CENTER, bold: true, size: 22, before: 40, after: 40 })
+      ];
+
       children.push(new Table({
         width: { size: 100, type: WidthType.PERCENTAGE },
         visuallyRightToLeft: true,
         rows: [
           new TableRow({
             children: [
-              makeCell('ނަން:', { width: 50, bold: true, fill: 'F1F5F9' }),
-              makeCell('އިންޑެކުސް:', { width: 25, bold: true, fill: 'F1F5F9' }),
-              makeCell('ކްލާސް:', { width: 25, bold: true, fill: 'F1F5F9' })
-            ]
-          }),
-          new TableRow({
-            children: [
-              makeCell(' ', { width: 50 }),
-              makeCell(' ', { width: 25 }),
-              makeCell(' ', { width: 25 })
+              new TableCell({
+                width: { size: 100, type: WidthType.PERCENTAGE },
+                borders: allThinBorders,
+                margins: { top: 100, bottom: 100, left: 160, right: 160 },
+                children: instructionParas
+              })
             ]
           })
         ]
       }));
+
       children.push(rtlPara('', { after: 140 }));
     }
 
+    // Marks Summary Table ("ފެންވަރު ވަޒަންކުރެވޭ ބައިތައް")
     const summaryRows = [
       new TableRow({
         children: [
-          makeCell('ބައި / ޔުނިޓް', { width: 70, bold: true, fill: 'E8F5EE' }),
-          makeCell('މާކުސް', { width: 30, bold: true, fill: 'E8F5EE', align: AlignmentType.CENTER })
+          makeCell('#', { width: 10, bold: true, align: AlignmentType.CENTER, fill: 'E6E6E6' }),
+          makeCell('ފެންވަރު ވަޒަންކުރެވޭ ބައިތައް', { width: 50, bold: true, fill: 'E6E6E6' }),
+          makeCell('ޖުމްލަ މާކްސް', { width: 20, bold: true, align: AlignmentType.CENTER, fill: 'E6E6E6' }),
+          makeCell('ލިބުނު މާކްސް', { width: 20, bold: true, align: AlignmentType.CENTER, fill: 'E6E6E6' })
         ]
       })
     ];
 
-    Object.entries(strandTotals).forEach(([strand, m]) => {
+    breakdown.rows.forEach((row, idx) => {
       summaryRows.push(new TableRow({
         children: [
-          makeCell(strand, { width: 70 }),
-          makeCell(String(m), { width: 30, align: AlignmentType.CENTER })
+          makeCell(String(idx + 1), { width: 10, align: AlignmentType.CENTER }),
+          makeCell(row.name, { width: 50 }),
+          makeCell(String(row.marks), { width: 20, align: AlignmentType.CENTER }),
+          makeCell(' ', { width: 20, align: AlignmentType.CENTER })
         ]
       }));
     });
 
     summaryRows.push(new TableRow({
       children: [
-        makeCell('ޖުމްލަ', { width: 70, bold: true, fill: 'F1F5F9' }),
-        makeCell(String(totalMarks), { width: 30, bold: true, fill: 'F1F5F9', align: AlignmentType.CENTER })
+        makeCell('ޖުމްލަ', { width: 60, bold: true, align: AlignmentType.CENTER, fill: 'F2F2F2', colSpan: 2 }),
+        makeCell(String(totalMarks), { width: 20, bold: true, align: AlignmentType.CENTER, fill: 'F2F2F2' }),
+        makeCell(' ', { width: 20, bold: true, align: AlignmentType.CENTER, fill: 'F2F2F2' })
       ]
     }));
 
@@ -1075,49 +1404,142 @@
       visuallyRightToLeft: true,
       rows: summaryRows
     }));
-    children.push(rtlPara('', { after: 200 }));
 
-    let addedPart1Header = false;
-    let addedPart2Header = false;
+    // Page Break after Cover Page (Questions begin on Page 2)
+    children.push(new Paragraph({ children: [new PageBreak()] }));
 
-    selectedEntries.forEach(({ num, q }) => {
-      if (currentPaper === 'paper2' && num <= 13 && !addedPart1Header) {
-        children.push(rtlPara('ފުރަތަމަބައި - މަޖުބޫރު ސުވާލު', { bold: true, size: 28, color: '0F5132', before: 180, after: 120 }));
-        addedPart1Header = true;
-      }
-      if (currentPaper === 'paper2' && num >= 14 && !addedPart2Header) {
-        children.push(rtlPara('ދެވަނަ ބައި - އިޚްތިޔާރީ ސުވާލު', { bold: true, size: 28, color: '0F5132', before: 240, after: 120 }));
-        addedPart2Header = true;
-      }
+    // =========================================================================
+    // BUILD PAGES 2+: QUESTIONS (AND ANSWERS FOR MARKING SCHEME)
+    // =========================================================================
+    if (currentPaper === 'paper1') {
+      children.push(rtlPara('ތިރީގައިވާ ސުވާލުތަކަށް ޖަވާބުދޭށެވެ.', {
+        bold: true, size: 26, align: AlignmentType.RIGHT, before: 0, after: 140
+      }));
 
-      const qHeader = `ސުވާލު ${num}   (${q.marks} މާކުސް)${isMS && q.questionNo ? '  —  [' + q.questionNo + ']' : ''}`;
-      children.push(rtlPara(qHeader, { bold: true, size: 25, before: 160, after: 60 }));
+      PAPER1_SECTIONS.forEach(sec => {
+        const hasInSec = [];
+        for (let i = sec.start; i <= sec.end; i++) {
+          if (list[i]) hasInSec.push({ num: i + 1, q: list[i] });
+        }
+        if (hasInSec.length === 0) return;
 
-      rtlMultiLine(q.question, { size: 24 }).forEach(p => children.push(p));
+        children.push(strandHeadingBox(sec.titleDv));
+        children.push(rtlPara('', { before: 0, after: 40 }));
 
-      if (!isMS) {
-        const lineCount = Math.max(2, Math.min(8, Math.ceil(Number(q.marks) || 2)));
-        for (let l = 0; l < lineCount; l++) {
-          children.push(rtlPara('....................................................................................................................................', {
-            size: 20, color: '888888', before: 40, after: 80
+        hasInSec.forEach(({ num, q }) => pushQuestionBlock(children, num, q));
+        children.push(rtlPara('', { after: 120 }));
+      });
+    } else {
+      let part1Started = false;
+      let part2Started = false;
+      let lastStrandInPart = '';
+
+      PAPER2_GROUPS.forEach(grp => {
+        const picked = grp.indices
+          .filter(idx => list[idx] !== null)
+          .map(idx => ({ num: idx + 1, q: list[idx] }));
+
+        if (picked.length === 0) return;
+
+        if (grp.part === 1 && !part1Started) {
+          children.push(rtlPara('ފުރަތަމަބައި - މަޖުބޫރު ސުވާލު', {
+            bold: true, size: 28, align: AlignmentType.CENTER, before: 0, after: 60
           }));
+          children.push(rtlPara('ތިރީގައިވާ ހުރިހައި ސުވާލަކަށްވެސް ޖަވާބު ދޭށެވެ.', {
+            bold: true, size: 24, align: AlignmentType.RIGHT, before: 0, after: 140
+          }));
+          part1Started = true;
+          lastStrandInPart = '';
         }
-      } else {
-        children.push(rtlPara('ޖަވާބު / މާކިންގ ސްކީމް:', { bold: true, size: 23, color: '0D6EFD', before: 80, after: 40 }));
-        rtlMultiLine(q.answer || '(ޖަވާބު ޝީޓުގައި ނެތް)', { size: 23, color: '1E293B' }).forEach(p => children.push(p));
 
-        if (q.outcomeNote) {
-          children.push(rtlPara(`ފާހަގަ / ނޯޓު: ${q.outcomeNote}`, { size: 20, color: '64748B', before: 40, after: 120 }));
+        if (grp.part === 2 && !part2Started) {
+          if (part1Started) {
+            children.push(new Paragraph({ children: [new PageBreak()] }));
+          }
+          children.push(rtlPara('ދެވަނަބައި - އިޚްތިޔާރީ ސުވާލު', {
+            bold: true, size: 28, align: AlignmentType.CENTER, before: 0, after: 60
+          }));
+          children.push(rtlPara('މިބައިގައި އިރުޝާދު ދީފައިވާ ގޮތަށް ޖަވާބު ދޭށެވެ.', {
+            bold: true, size: 24, align: AlignmentType.RIGHT, before: 0, after: 140
+          }));
+          part2Started = true;
+          lastStrandInPart = '';
         }
-      }
+
+        // Insert Strand Header whenever strand changes within the part
+        if (grp.strandDv !== lastStrandInPart) {
+          children.push(strandHeadingBox(grp.strandDv));
+          children.push(rtlPara('', { before: 0, after: 40 }));
+          lastStrandInPart = grp.strandDv;
+        }
+
+        // Insert Choice Instruction (e.g., Answer 1 of 2 / Answer 2 of 3)
+        if (grp.instructionDv) {
+          children.push(choiceInstructionPara(grp.instructionDv));
+        }
+
+        picked.forEach(({ num, q }) => pushQuestionBlock(children, num, q));
+        children.push(rtlPara('', { after: 120 }));
+      });
+    }
+
+    // Running Header (Page Number centered on Pages 2+) & Footer (School / Exam Title / Subject)
+    const defaultHeader = new Header({
+      children: [
+        new Paragraph({
+          alignment: AlignmentType.CENTER,
+          children: [
+            new TextRun({
+              children: [PageNumber.CURRENT],
+              font: csFont,
+              size: 22,
+              bold: true
+            })
+          ]
+        })
+      ]
+    });
+
+    const defaultFooter = new Footer({
+      children: [
+        new Table({
+          width: { size: 100, type: WidthType.PERCENTAGE },
+          visuallyRightToLeft: true,
+          rows: [
+            new TableRow({
+              children: [
+                makeCell(`${examTitle} (${paperLabel})`, {
+                  width: 34, size: 18, align: AlignmentType.RIGHT, borders: { ...noBorders, top: thinBorder }
+                }),
+                makeCell(`އިސްލާމީ ތަރުބިޔަތު (ގްރޭޑް ${gradeNum})`, {
+                  width: 33, size: 18, align: AlignmentType.CENTER, borders: { ...noBorders, top: thinBorder }
+                }),
+                makeCell(`${school}`, {
+                  width: 33, size: 18, align: AlignmentType.LEFT, borders: { ...noBorders, top: thinBorder }
+                })
+              ]
+            })
+          ]
+        })
+      ]
     });
 
     const doc = new Document({
       sections: [{
         properties: {
+          titlePage: true,
           page: {
-            margin: { top: 1000, right: 1000, bottom: 1000, left: 1000 }
+            size: { width: 11906, height: 16838 }, // A4
+            margin: { top: 1080, right: 1150, bottom: 1080, left: 1150 }
           }
+        },
+        headers: {
+          first: new Header({ children: [] }),
+          default: defaultHeader
+        },
+        footers: {
+          first: new Footer({ children: [] }),
+          default: defaultFooter
         },
         children
       }]
@@ -1126,7 +1548,7 @@
     const blob = await Packer.toBlob(doc);
     const pTag = currentPaper === 'paper1' ? 'Paper1' : 'Paper2';
     const tTag = isMS ? 'Marking_Scheme' : 'Question_Paper';
-    saveAs(blob, `SSC_Islam_${pTag}_${tTag}.docx`);
+    saveAs(blob, `SSC_Islam_GR${gradeNum}_${pTag}_${tTag}.docx`);
   }
 
   restoreSavedState();
