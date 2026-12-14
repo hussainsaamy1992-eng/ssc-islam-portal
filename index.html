@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSC ISLAM (GR9, GR10) — Exam Paper & Marking Scheme Portal</title>
+
+  <!-- Thaana & Arabic Web Fonts for clean browser rendering -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Thaana:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Libraries for client-side .docx generation -->
+  <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+
+  <style>
+    :root {
+      --primary: #0f5132;
+      --primary-light: #198754;
+      --primary-bg: #eef7f2;
+      --accent: #0d6efd;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --border: #dce1e8;
+      --text: #1e293b;
+      --muted: #64748b;
+      --danger: #dc3545;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', 'Noto Sans Thaana', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 110px;
+    }
+
+    .thaana {
+      font-family: 'Noto Sans Thaana', 'Amiri', 'Faruma', 'MV Waheed', sans-serif;
+      direction: rtl;
+      text-align: right;
+      line-height: 1.9;
+      white-space: pre-wrap;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0b3d26 0%, #146c43 100%);
+      color: #fff;
+      padding: 22px 20px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.9rem;
+      letter-spacing: 0.5px;
+    }
+
+    header p {
+      margin: 6px 0 0;
+      opacity: 0.9;
+      font-size: 0.95rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+
+    /* Status Banner */
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .badge-success { background: #d1e7dd; color: #0f5132; }
+    .badge-warn { background: #fff3cd; color: #664d03; }
+    .badge-info { background: #cfe2ff; color: #084298; }
+
+    /* Control Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+      color: var(--primary);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    /* Paper & Mode Selectors */
+    .selector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .selector-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .toggle-btn {
+      flex: 1;
+      min-width: 130px;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+
+    .toggle-btn:hover {
+      border-color: var(--primary-light);
+    }
+
+    .toggle-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .toggle-btn small {
+      display: block;
+      font-weight: 400;
+      font-size: 0.78rem;
+      margin-top: 2px;
+      opacity: 0.85;
+    }
+
+    /* Exam Metadata Inputs */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+
+    /* Strand Marks Breakdown */
+    .strand-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .strand-chip {
+      background: var(--primary-bg);
+      border: 1px solid #c3e2d1;
+      color: var(--primary);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Section Dividers for Paper 2 */
+    .section-banner {
+      background: #e9f2ee;
+      border-right: 5px solid var(--primary);
+      padding: 10px 14px;
+      margin: 20px 0 12px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Question Slots List */
+    .slot-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .slot-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      transition: border-color 0.15s;
+    }
+
+    .slot-card.filled {
+      border-left: 5px solid var(--primary-light);
+    }
+
+    .slot-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .slot-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .slot-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: opacity 0.15s;
+    }
+
+    .btn:hover { opacity: 0.9; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .btn-danger { background: #fbe9eb; color: var(--danger); border: 1px solid #f5c2c7; }
+
+    .slot-body {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .slot-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .answer-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-right: 4px solid #0d6efd;
+      border-radius: 6px;
+    }
+
+    .answer-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #0d6efd;
+      margin-bottom: 4px;
+    }
+
+    /* Sticky Bottom Action Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 2px solid var(--border);
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.08);
+      padding: 14px 20px;
+      z-index: 90;
+    }
+
+    .bottom-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .totals {
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .totals span strong {
+      color: var(--primary);
+      font-size: 1.1rem;
+    }
+
+    .export-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-lg {
+      padding: 11px 18px;
+      font-size: 0.94rem;
+    }
+
+    /* Question Bank Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 200;
+      padding: 18px;
+      overflow-y: auto;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 1050px;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      max-height: 90vh;
+    }
+
+    .modal-header {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h3 { margin: 0; font-size: 1.05rem; }
+
+    .modal-close {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .modal-filters {
+      padding: 14px 18px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+    }
+
+    .modal-filters select, .modal-filters input {
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.85rem;
+      font-family: 'Inter', 'Noto Sans Thaana', sans-serif;
+    }
+
+    .modal-count {
+      padding: 8px 18px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-list {
+      padding: 14px 18px;
+      overflow-y: auto;
+      display: grid;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .bank-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      background: #fff;
+    }
+
+    .bank-item.already-used {
+      background: #fffdf5;
+      border-color: #f3d27a;
+    }
+
+    .bank-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+    }
+
+    .bank-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    details summary {
+      cursor: pointer;
+      font-size: 0.83rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>SSC ISLAM (GR9, GR10)</h1>
+  <p>Question Paper &amp; Marking Scheme Generator — Connected to Q &amp; A BANK (2020–2026)</p>
+</header>
+
+<div class="container">
+  <!-- Connection Status -->
+  <div class="status-bar">
+    <div id="statusText">Loading questions from Google Sheet...</div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn btn-outline" onclick="loadQuestionBank()">Reload Sheet</button>
+      <button class="btn btn-danger" onclick="clearCurrentPaper()">Clear Selected</button>
+    </div>
+  </div>
+
+  <!-- Paper & Mode Configuration -->
+  <div class="card">
+    <h2>1. Paper &amp; Document Setup</h2>
+    <div class="selector-grid">
+      <div class="selector-group">
+        <label>Select Paper Format</label>
+        <div class="btn-group">
+          <button id="btnPaper1" class="toggle-btn" onclick="setPaperType('paper1')">
+            Paper 1
+            <small>Total 30 Questions</small>
+          </button>
+          <button id="btnPaper2" class="toggle-btn active" onclick="setPaperType('paper2')">
+            Paper 2
+            <small>Total 25 Questions</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="selector-group">
+        <label>Creation Mode (Selected questions stay synced)</label>
+        <div class="btn-group">
+          <button id="btnModeQP" class="toggle-btn active" onclick="setDocMode('qp')">
+            Question Paper
+            <small>Questions + Marks + Answer Space</small>
+          </button>
+          <button id="btnModeMS" class="toggle-btn" onclick="setDocMode('ms')">
+            Marking Scheme
+            <small>Questions + Answers + Notes</small>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Exam Metadata -->
+    <div class="meta-grid">
+      <div class="field">
+        <label>School Name (Dhivehi / English)</label>
+        <input id="metaSchool" type="text" value="ސްކޫލްގެ ނަން" dir="auto" />
+      </div>
+      <div class="field">
+        <label>Exam Title</label>
+        <input id="metaTitle" type="text" value="Mock Exam (2026)" dir="auto" />
+      </div>
+      <div class="field">
+        <label>Grade</label>
+        <select id="metaGrade">
+          <option value="ގްރޭޑް 10">Grade 10 (ގްރޭޑް 10)</option>
+          <option value="ގްރޭޑް 9">Grade 9 (ގްރޭޑް 9)</option>
+          <option value="ގްރޭޑް 9 / 10">Grade 9 &amp; 10</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Duration</label>
+        <input id="metaDuration" type="text" value="2 ގަޑިއިރު" dir="auto" />
+      </div>
+      <div class="field">
+        <label>Exam Date</label>
+        <input id="metaDate" type="text" value="27 June 2026" />
+      </div>
+      <div class="field">
+        <label>Word (.docx) Thaana Font</label>
+        <select id="metaFont">
+          <option value="Faruma">Faruma (Recommended)</option>
+          <option value="MV Waheed">MV Waheed</option>
+          <option value="MV Boli">MV Boli</option>
+          <option value="Noto Sans Thaana">Noto Sans Thaana</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="strandSummary" class="strand-summary"></div>
+  </div>
+
+  <!-- Question Slots -->
+  <div id="slotsContainer"></div>
+</div>
+
+<!-- Sticky Bottom Export Bar -->
+<div class="bottom-bar">
+  <div class="bottom-inner">
+    <div class="totals">
+      <span>Paper: <strong id="footerPaperLabel">Paper 2</strong></span>
+      <span>Selected: <strong id="footerCount">0 / 25</strong></span>
+      <span>Total Marks: <strong id="footerMarks">0</strong></span>
+    </div>
+    <div class="export-buttons">
+      <button id="btnGenQP" class="btn btn-primary btn-lg" onclick="generateWord('qp')">
+        Download Question Paper (.docx)
+      </button>
+      <button id="btnGenMS" class="btn btn-accent btn-lg" onclick="generateWord('ms')">
+        Download Marking Scheme (.docx)
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Question Picker Modal -->
+<div id="pickerModal" class="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modalTitle">Select Question for Q1</h3>
+      <button class="modal-close" onclick="closePicker()">Close ✕</button>
+    </div>
+
+    <div class="modal-filters">
+      <select id="filterGrade" onchange="onFilterChange('grade')">
+        <option value="">All Grades (GR9 &amp; GR10)</option>
+        <option value="GRADE9">GRADE9</option>
+        <option value="GRADE10">GRADE10</option>
+      </select>
+
+      <select id="filterStrand" onchange="onFilterChange('strand')">
+        <option value="">All Strands</option>
+      </select>
+
+      <select id="filterTopic" onchange="onFilterChange('topic')">
+        <option value="">All Topics</option>
+      </select>
+
+      <select id="filterOutcome" onchange="onFilterChange('outcome')">
+        <option value="">All Learning Outcomes</option>
+      </select>
+
+      <select id="filterIndicator" onchange="onFilterChange('indicator')">
+        <option value="">All Indicators</option>
+      </select>
+
+      <select id="filterYear" onchange="renderBankList()">
+        <option value="">All Exam Years</option>
+      </select>
+
+      <select id="filterMarks" onchange="renderBankList()">
+        <option value="">All Marks</option>
+      </select>
+
+      <input id="filterSearch" type="text" placeholder="Search question / paper..." oninput="renderBankList()" dir="auto" />
+    </div>
+
+    <div class="modal-count">
+      <span id="bankResultCount">0 questions found</span>
+      <button class="btn btn-outline" style="padding:4px 10px; font-size:0.8rem;" onclick="resetFilters()">Reset Filters</button>
+    </div>
+
+    <div id="bankList" class="modal-list"></div>
+  </div>
+</div>
+
+<script>
+  // =========================================================================
+  // STEP 1: PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW
+  // =========================================================================
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzeC4qieE_eVwLu3jdtTZW-mrGgHYf8UNd-PqyP8diHQk3su7fOZgr9n0ihVUrGgcA2/exec';
+
+  // State
+  let questionBank = [];
+  let currentPaper = 'paper2'; // 'paper1' (30) or 'paper2' (25)
+  let currentMode = 'qp';      // 'qp' or 'ms'
+  let activeSlotIndex = null;
+
+  const selections = {
+    paper1: new Array(30).fill(null),
+    paper2: new Array(25).fill(null)
+  };
+
+  // Load saved selections from localStorage
+  function restoreSavedState() {
+    try {
+      const saved = localStorage.getItem('ssc_islam_portal_v1');
+      if (!saved) return;
+      const parsed = JSON.parse(saved);
+      if (parsed.paper1 && parsed.paper1.length === 30) selections.paper1 = parsed.paper1;
+      if (parsed.paper2 && parsed.paper2.length === 25) selections.paper2 = parsed.paper2;
+    } catch (e) {}
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem('ssc_islam_portal_v1', JSON.stringify(selections));
+    } catch (e) {}
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  // =========================================================================
+  // FETCH QUESTION BANK FROM GOOGLE SHEET
+  // =========================================================================
+  async function loadQuestionBank() {
+    const statusEl = document.getElementById('statusText');
+
+    if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL === 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL') {
+      statusEl.innerHTML = '<span class="badge badge-warn">Setup Required</span> Paste your Google Apps Script Web App URL into <code>APPS_SCRIPT_URL</code> inside <code>index.html</code>.';
+      return;
+    }
+
+    statusEl.innerHTML = '<span class="badge badge-info">Connecting...</span> Fetching GRADE9 &amp; GRADE10 questions from Google Sheet...';
+
+    try {
+      const response = await fetch(APPS_SCRIPT_URL);
+      const result = await response.json();
+
+      if (result.status !== 'success') {
+        throw new Error(result.message || 'Unknown error from Apps Script');
+      }
+
+      questionBank = result.questions || [];
+      statusEl.innerHTML = `<span class="badge badge-success">Connected</span> Loaded <strong>${questionBank.length}</strong> questions from GRADE9 &amp; GRADE10.`;
+
+      populateStaticFilters();
+      renderSlots();
+    } catch (err) {
+      console.error(err);
+      statusEl.innerHTML = `<span class="badge badge-warn">Connection Error</span> ${escapeHtml(err.message)}. Make sure the Apps Script is deployed with access set to "Anyone".`;
+    }
+  }
+
+  // =========================================================================
+  // PAPER & MODE SWITCHING
+  // =========================================================================
+  function setPaperType(type) {
+    currentPaper = type;
+    document.getElementById('btnPaper1').classList.toggle('active', type === 'paper1');
+    document.getElementById('btnPaper2').classList.toggle('active', type === 'paper2');
+    renderSlots();
+  }
+
+  function setDocMode(mode) {
+    currentMode = mode;
+    document.getElementById('btnModeQP').classList.toggle('active', mode === 'qp');
+    document.getElementById('btnModeMS').classList.toggle('active', mode === 'ms');
+    renderSlots();
+  }
+
+  function clearCurrentPaper() {
+    if (!confirm('Clear all selected questions for ' + (currentPaper === 'paper1' ? 'Paper 1' : 'Paper 2') + '?')) return;
+    selections[currentPaper] = new Array(currentPaper === 'paper1' ? 30 : 25).fill(null);
+    saveState();
+    renderSlots();
+  }
+
+  // =========================================================================
+  // RENDER QUESTION SLOTS (30 FOR PAPER 1, 25 FOR PAPER 2)
+  // =========================================================================
+  function renderSlots() {
+    const list = selections[currentPaper];
+    const container = document.getElementById('slotsContainer');
+    let html = '';
+
+    for (let i = 0; i < list.length; i++) {
+      // Paper 2 Part Dividers matching SSC template
+      if (currentPaper === 'paper2' && i === 0) {
+        html += `
+          <div class="section-banner">
+            <strong>Part 1: Compulsory Questions (Q1 – Q13)</strong>
+            <span class="thaana" style="font-weight:700;">ފުރަތަމަބައި - މަޖުބޫރު ސުވާލު</span>
+          </div>
+          <div class="slot-list">`;
+      }
+      if (currentPaper === 'paper2' && i === 13) {
+        html += `</div>
+          <div class="section-banner">
+            <strong>Part 2: Optional / Choice Questions (Q14 – Q25)</strong>
+            <span class="thaana" style="font-weight:700;">ދެވަނަ ބައި - އިޚްތިޔާރީ ސުވާލު</span>
+          </div>
+          <div class="slot-list">`;
+      }
+      if (currentPaper === 'paper1' && i === 0) {
+        html += `
+          <div class="section-banner">
+            <strong>Paper 1 Questions (Q1 – Q30)</strong>
+            <span class="thaana" style="font-weight:700;">ކަރުދާސް 1 - ސުވާލުތައް</span>
+          </div>
+          <div class="slot-list">`;
+      }
+
+      const q = list[i];
+      html += `
+        <div class="slot-card ${q ? 'filled' : ''}">
+          <div class="slot-header">
+            <div class="slot-title">
+              <span>Question ${i + 1}</span>
+              ${q ? `<span class="badge badge-success">${q.marks} Marks</span>` : `<span class="badge badge-warn">Not Selected</span>`}
+            </div>
+            <div class="slot-actions">
+              <button class="btn btn-primary" onclick="openPicker(${i})">
+                ${q ? 'Change Question' : '+ Select Question'}
+              </button>
+              ${q ? `<button class="btn btn-danger" onclick="removeSlot(${i})">Remove</button>` : ''}
+            </div>
+          </div>`;
+
+      if (q) {
+        html += `
+          <div class="slot-body">
+            <div class="slot-meta">
+              <span><strong>${escapeHtml(q.grade)}</strong></span>
+              <span>| ${escapeHtml(q.strand)}</span>
+              ${q.questionNo ? `<span>| ${escapeHtml(q.questionNo)}</span>` : ''}
+            </div>
+            <div class="thaana">${escapeHtml(q.question)}</div>
+            ${currentMode === 'ms' ? `
+              <div class="answer-box">
+                <div class="answer-label">Marking Scheme / Answer:</div>
+                <div class="thaana">${escapeHtml(q.answer || '(No answer text in sheet)')}</div>
+                ${q.outcomeNote ? `<div class="thaana" style="font-size:0.85rem; color:#475569; margin-top:6px;">ނޯޓު: ${escapeHtml(q.outcomeNote)}</div>` : ''}
+              </div>
+            ` : ''}
+          </div>`;
+      }
+
+      html += `</div>`;
+    }
+
+    html += `</div>`;
+    container.innerHTML = html;
+    updateSummary();
+  }
+
+  function removeSlot(index) {
+    selections[currentPaper][index] = null;
+    saveState();
+    renderSlots();
+  }
+
+  function updateSummary() {
+    const list = selections[currentPaper];
+    let count = 0;
+    let totalMarks = 0;
+    const strandMarks = {};
+
+    list.forEach(q => {
+      if (!q) return;
+      count++;
+      totalMarks += Number(q.marks) || 0;
+      const s = q.strand || 'Other';
+      strandMarks[s] = (strandMarks[s] || 0) + (Number(q.marks) || 0);
+    });
+
+    document.getElementById('footerPaperLabel').textContent = currentPaper === 'paper1' ? 'Paper 1' : 'Paper 2';
+    document.getElementById('footerCount').textContent = `${count} / ${list.length}`;
+    document.getElementById('footerMarks').textContent = totalMarks;
+
+    const summaryDiv = document.getElementById('strandSummary');
+    const entries = Object.entries(strandMarks);
+    if (entries.length === 0) {
+      summaryDiv.innerHTML = '<span style="font-size:0.85rem; color:var(--muted);">No questions selected yet. Click "+ Select Question" on any slot below.</span>';
+    } else {
+      summaryDiv.innerHTML = entries
+        .map(([strand, m]) => `<span class="strand-chip thaana">${escapeHtml(strand)}: ${m} މާކުސް</span>`)
+        .join('');
+    }
+  }
+
+  // =========================================================================
+  // QUESTION PICKER MODAL & CASCADING FILTERS
+  // =========================================================================
+  function openPicker(slotIndex) {
+    if (questionBank.length === 0) {
+      alert('Question bank is not loaded yet. Please check your Apps Script URL.');
+      return;
+    }
+    activeSlotIndex = slotIndex;
+    document.getElementById('modalTitle').textContent = `Select Question for ${currentPaper === 'paper1' ? 'Paper 1' : 'Paper 2'} — Question ${slotIndex + 1}`;
+    document.getElementById('pickerModal').classList.add('open');
+    renderBankList();
+  }
+
+  function closePicker() {
+    document.getElementById('pickerModal').classList.remove('open');
+    activeSlotIndex = null;
+  }
+
+  function uniqueSorted(arr) {
+    return [...new Set(arr.filter(Boolean))].sort();
+  }
+
+  function fillSelect(id, options, defaultLabel) {
+    const el = document.getElementById(id);
+    const prev = el.value;
+    el.innerHTML = `<option value="">${defaultLabel}</option>` +
+      options.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
+    if (options.includes(prev)) el.value = prev;
+  }
+
+  function populateStaticFilters() {
+    fillSelect('filterStrand', uniqueSorted(questionBank.map(q => q.strand)), 'All Strands');
+    fillSelect('filterYear', uniqueSorted(questionBank.map(q => q.year)).reverse(), 'All Exam Years');
+    fillSelect('filterMarks', uniqueSorted(questionBank.map(q => String(q.marks))).sort((a, b) => Number(a) - Number(b)), 'All Marks');
+    updateCascadingFilters();
+  }
+
+  function onFilterChange(level) {
+    if (level === 'grade' || level === 'strand') {
+      document.getElementById('filterTopic').value = '';
+      document.getElementById('filterOutcome').value = '';
+      document.getElementById('filterIndicator').value = '';
+    } else if (level === 'topic') {
+      document.getElementById('filterOutcome').value = '';
+      document.getElementById('filterIndicator').value = '';
+    } else if (level === 'outcome') {
+      document.getElementById('filterIndicator').value = '';
+    }
+    updateCascadingFilters();
+    renderBankList();
+  }
+
+  function updateCascadingFilters() {
+    const grade = document.getElementById('filterGrade').value;
+    const strand = document.getElementById('filterStrand').value;
+    const topic = document.getElementById('filterTopic').value;
+    const outcome = document.getElementById('filterOutcome').value;
+
+    let subset = questionBank;
+    if (grade) subset = subset.filter(q => q.grade === grade);
+    fillSelect('filterStrand', uniqueSorted(subset.map(q => q.strand)), 'All Strands');
+
+    if (strand) subset = subset.filter(q => q.strand === strand);
+    fillSelect('filterTopic', uniqueSorted(subset.map(q => q.topic)), 'All Topics');
+
+    if (topic) subset = subset.filter(q => q.topic === topic);
+    fillSelect('filterOutcome', uniqueSorted(subset.map(q => q.outcome)), 'All Learning Outcomes');
+
+    if (outcome) subset = subset.filter(q => q.outcome === outcome);
+    fillSelect('filterIndicator', uniqueSorted(subset.map(q => q.indicator)), 'All Indicators');
+  }
+
+  function resetFilters() {
+    ['filterGrade', 'filterStrand', 'filterTopic', 'filterOutcome', 'filterIndicator', 'filterYear', 'filterMarks', 'filterSearch']
+      .forEach(id => document.getElementById(id).value = '');
+    updateCascadingFilters();
+    renderBankList();
+  }
+
+  function renderBankList() {
+    const grade = document.getElementById('filterGrade').value;
+    const strand = document.getElementById('filterStrand').value;
+    const topic = document.getElementById('filterTopic').value;
+    const outcome = document.getElementById('filterOutcome').value;
+    const indicator = document.getElementById('filterIndicator').value;
+    const year = document.getElementById('filterYear').value;
+    const marks = document.getElementById('filterMarks').value;
+    const search = document.getElementById('filterSearch').value.trim().toLowerCase();
+
+    const filtered = questionBank.filter(q => {
+      if (grade && q.grade !== grade) return false;
+      if (strand && q.strand !== strand) return false;
+      if (topic && q.topic !== topic) return false;
+      if (outcome && q.outcome !== outcome) return false;
+      if (indicator && q.indicator !== indicator) return false;
+      if (year && q.year !== year) return false;
+      if (marks && String(q.marks) !== marks) return false;
+      if (search) {
+        const hay = (q.question + ' ' + q.answer + ' ' + q.questionNo + ' ' + q.topic + ' ' + q.indicator).toLowerCase();
+        if (!hay.includes(search)) return false;
+      }
+      return true;
+    });
+
+    // Check already used question IDs in the current paper
+    const usedMap = {};
+    selections[currentPaper].forEach((item, idx) => {
+      if (item) usedMap[item.id] = idx + 1;
+    });
+
+    document.getElementById('bankResultCount').textContent =
+      `Showing ${Math.min(filtered.length, 150)} of ${filtered.length} matching questions`;
+
+    const listEl = document.getElementById('bankList');
+    if (filtered.length === 0) {
+      listEl.innerHTML = '<p style="text-align:center; color:var(--muted); padding:24px;">No questions match these filters.</p>';
+      return;
+    }
+
+    // Cap DOM render to 150 at a time for instant responsiveness (use filters to narrow further)
+    const slice = filtered.slice(0, 150);
+    listEl.innerHTML = slice.map(q => {
+      const usedIn = usedMap[q.id];
+      return `
+        <div class="bank-item ${usedIn ? 'already-used' : ''}">
+          <div class="bank-top">
+            <div class="bank-tags">
+              <span class="badge badge-info">${escapeHtml(q.grade)}</span>
+              <span class="badge badge-success">${q.marks} Marks</span>
+              ${q.year ? `<span class="badge" style="background:#e2e8f0;">${escapeHtml(q.year)}</span>` : ''}
+              ${usedIn ? `<span class="badge badge-warn">Already used in Q${usedIn}</span>` : ''}
+            </div>
+            <button class="btn btn-primary" onclick="pickQuestion('${escapeHtml(q.id)}')">
+              Select for Q${activeSlotIndex + 1}
+            </button>
+          </div>
+          <div style="font-size:0.8rem; color:var(--muted); margin-bottom:6px;">
+            ${escapeHtml(q.strand)} ${q.questionNo ? ' • ' + escapeHtml(q.questionNo) : ''}
+          </div>
+          <div class="thaana">${escapeHtml(q.question)}</div>
+          <details>
+            <summary>Preview Answer &amp; Indicator</summary>
+            <div class="answer-box">
+              <div class="thaana">${escapeHtml(q.answer || '(No answer provided)')}</div>
+              ${q.indicator ? `<div class="thaana" style="font-size:0.82rem; color:#475569; margin-top:6px;">ފާހަގަ: ${escapeHtml(q.indicator)}</div>` : ''}
+            </div>
+          </details>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function pickQuestion(id) {
+    const q = questionBank.find(item => item.id === id);
+    if (!q || activeSlotIndex === null) return;
+    selections[currentPaper][activeSlotIndex] = q;
+    saveState();
+    closePicker();
+    renderSlots();
+  }
+
+  // =========================================================================
+  // WORD (.DOCX) GENERATOR — FULL RTL + THAANA/ARABIC SUPPORT
+  // =========================================================================
+  async function generateWord(type) {
+    const list = selections[currentPaper];
+    const selectedEntries = list
+      .map((q, idx) => ({ num: idx + 1, q }))
+      .filter(entry => entry.q !== null);
+
+    if (selectedEntries.length === 0) {
+      alert('Please select at least one question before generating the Word file.');
+      return;
+    }
+
+    const {
+      Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell,
+      WidthType, AlignmentType, BorderStyle
+    } = window.docx;
+
+    const font = document.getElementById('metaFont').value || 'Faruma';
+    const school = document.getElementById('metaSchool').value.trim() || 'ސްކޫލްގެ ނަން';
+    const examTitle = document.getElementById('metaTitle').value.trim() || 'Mock Exam (2026)';
+    const grade = document.getElementById('metaGrade').value;
+    const duration = document.getElementById('metaDuration').value.trim();
+    const examDate = document.getElementById('metaDate').value.trim();
+    const paperLabel = currentPaper === 'paper1' ? 'ކަރުދާސް 1' : 'ކަރުދާސް 2';
+    const isMS = type === 'ms';
+
+    const totalMarks = selectedEntries.reduce((sum, e) => sum + (Number(e.q.marks) || 0), 0);
+
+    // Group marks by strand for the Marks Summary Table
+    const strandTotals = {};
+    selectedEntries.forEach(e => {
+      const s = e.q.strand || 'އެހެނިހެން';
+      strandTotals[s] = (strandTotals[s] || 0) + (Number(e.q.marks) || 0);
+    });
+
+    // Helper: RTL Paragraph
+    function rtlPara(text, opts = {}) {
+      return new Paragraph({
+        bidirectional: true,
+        alignment: opts.align || AlignmentType.RIGHT,
+        spacing: { before: opts.before || 40, after: opts.after || 100 },
+        children: [
+          new TextRun({
+            text: String(text || ''),
+            font: font,
+            size: opts.size || 24, // 24 half-points = 12pt
+            bold: !!opts.bold,
+            color: opts.color || '000000',
+            rightToLeft: true
+          })
+        ]
+      });
+    }
+
+    // Helper: Multi-line RTL text (preserves line breaks in Dhivehi/Arabic sub-parts)
+    function rtlMultiLine(text, opts = {}) {
+      const lines = String(text || '').split(/\r?\n/);
+      return lines.map(line => rtlPara(line, { ...opts, before: 20, after: 60 }));
+    }
+
+    // Helper: Styled Table Cell
+    function makeCell(text, opts = {}) {
+      return new TableCell({
+        width: opts.width ? { size: opts.width, type: WidthType.PERCENTAGE } : undefined,
+        shading: opts.fill ? { fill: opts.fill } : undefined,
+        margins: { top: 80, bottom: 80, left: 120, right: 120 },
+        children: [rtlPara(text, { bold: opts.bold, align: opts.align || AlignmentType.RIGHT, size: opts.size || 22, after: 0 })]
+      });
+    }
+
+    const children = [];
+
+    // 1. Header Block
+    children.push(rtlPara(school, { align: AlignmentType.CENTER, bold: true, size: 32, after: 60 }));
+    children.push(rtlPara(`${examTitle} — ${isMS ? 'މާކިންގ ސްކީމް (Marking Scheme)' : 'ސުވާލު ކަރުދާސް (Question Paper)'}`, {
+      align: AlignmentType.CENTER, bold: true, size: 28, color: isMS ? '0D6EFD' : '0F5132', after: 60
+    }));
+    children.push(rtlPara(`މާއްދާ: އިސްލާމީ ތަރުބިޔަތު  |  ${paperLabel}  |  ${grade}`, {
+      align: AlignmentType.CENTER, bold: true, size: 24, after: 60
+    }));
+    children.push(rtlPara(`ވަގުތު: ${duration}  |  ޖުމްލަ މާކުސް: ${totalMarks}  |  ތާރީޚު: ${examDate}`, {
+      align: AlignmentType.CENTER, size: 22, after: 180
+    }));
+
+    // 2. Student Details Table (Question Paper only)
+    if (!isMS) {
+      children.push(new Table({
+        width: { size: 100, type: WidthType.PERCENTAGE },
+        visuallyRightToLeft: true,
+        rows: [
+          new TableRow({
+            children: [
+              makeCell('ނަން:', { width: 50, bold: true, fill: 'F1F5F9' }),
+              makeCell('އިންޑެކުސް:', { width: 25, bold: true, fill: 'F1F5F9' }),
+              makeCell('ކްލާސް:', { width: 25, bold: true, fill: 'F1F5F9' })
+            ]
+          }),
+          new TableRow({
+            children: [
+              makeCell(' ', { width: 50 }),
+              makeCell(' ', { width: 25 }),
+              makeCell(' ', { width: 25 })
+            ]
+          })
+        ]
+      }));
+      children.push(rtlPara('', { after: 140 }));
+    }
+
+    // 3. Marks Summary Table
+    const summaryRows = [
+      new TableRow({
+        children: [
+          makeCell('ބައި / ޔުނިޓް', { width: 70, bold: true, fill: 'E8F5EE' }),
+          makeCell('މާކުސް', { width: 30, bold: true, fill: 'E8F5EE', align: AlignmentType.CENTER })
+        ]
+      })
+    ];
+
+    Object.entries(strandTotals).forEach(([strand, m]) => {
+      summaryRows.push(new TableRow({
+        children: [
+          makeCell(strand, { width: 70 }),
+          makeCell(String(m), { width: 30, align: AlignmentType.CENTER })
+        ]
+      }));
+    });
+
+    summaryRows.push(new TableRow({
+      children: [
+        makeCell('ޖުމްލަ', { width: 70, bold: true, fill: 'F1F5F9' }),
+        makeCell(String(totalMarks), { width: 30, bold: true, fill: 'F1F5F9', align: AlignmentType.CENTER })
+      ]
+    }));
+
+    children.push(new Table({
+      width: { size: 100, type: WidthType.PERCENTAGE },
+      visuallyRightToLeft: true,
+      rows: summaryRows
+    }));
+    children.push(rtlPara('', { after: 200 }));
+
+    // 4. Questions (and Answers for Marking Scheme)
+    let addedPart1Header = false;
+    let addedPart2Header = false;
+
+    selectedEntries.forEach(({ num, q }) => {
+      if (currentPaper === 'paper2' && num <= 13 && !addedPart1Header) {
+        children.push(rtlPara('ފުރަތަމަބައި - މަޖުބޫރު ސުވާލު', { bold: true, size: 28, color: '0F5132', before: 180, after: 120 }));
+        addedPart1Header = true;
+      }
+      if (currentPaper === 'paper2' && num >= 14 && !addedPart2Header) {
+        children.push(rtlPara('ދެވަނަ ބައި - އިޚްތިޔާރީ ސުވާލު', { bold: true, size: 28, color: '0F5132', before: 240, after: 120 }));
+        addedPart2Header = true;
+      }
+
+      // Question Header Line
+      const qHeader = `ސުވާލު ${num}   (${q.marks} މާކުސް)${isMS && q.questionNo ? '  —  [' + q.questionNo + ']' : ''}`;
+      children.push(rtlPara(qHeader, { bold: true, size: 25, before: 160, after: 60 }));
+
+      // Question Body
+      rtlMultiLine(q.question, { size: 24 }).forEach(p => children.push(p));
+
+      if (!isMS) {
+        // Blank answer lines scaled by question marks
+        const lineCount = Math.max(2, Math.min(8, Math.ceil(Number(q.marks) || 2)));
+        for (let l = 0; l < lineCount; l++) {
+          children.push(rtlPara('....................................................................................................................................', {
+            size: 20, color: '888888', before: 40, after: 80
+          }));
+        }
+      } else {
+        // Marking Scheme: Include Answer + Outcome Note
+        children.push(rtlPara('ޖަވާބު / މާކިންގ ސްކީމް:', { bold: true, size: 23, color: '0D6EFD', before: 80, after: 40 }));
+        rtlMultiLine(q.answer || '(ޖަވާބު ޝީޓުގައި ނެތް)', { size: 23, color: '1E293B' }).forEach(p => children.push(p));
+
+        if (q.outcomeNote) {
+          children.push(rtlPara(`ފާހަގަ / ނޯޓު: ${q.outcomeNote}`, { size: 20, color: '64748B', before: 40, after: 120 }));
+        }
+      }
+    });
+
+    const doc = new Document({
+      sections: [{
+        properties: {
+          page: {
+            margin: { top: 1000, right: 1000, bottom: 1000, left: 1000 }
+          }
+        },
+        children
+      }]
+    });
+
+    const blob = await Packer.toBlob(doc);
+    const pTag = currentPaper === 'paper1' ? 'Paper1' : 'Paper2';
+    const tTag = isMS ? 'Marking_Scheme' : 'Question_Paper';
+    saveAs(blob, `SSC_Islam_${pTag}_${tTag}.docx`);
+  }
+
+  // Initialize portal on page load
+  restoreSavedState();
+  renderSlots();
+  loadQuestionBank();
+</script>
+</body>
+</html>
