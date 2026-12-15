@@ -8,7 +8,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Thaana:wght@400;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
 
   <style>
     :root {
@@ -380,8 +379,9 @@
 <div class="container">
   <div class="status-bar">
     <div id="statusText">Loading questions from Google Sheet...</div>
-    <div style="display:flex; gap:8px;">
-      <button class="btn btn-outline" onclick="loadQuestionBank()">Reload Sheet</button>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="autoFillEmptySlots()">Auto-Fill Empty Slots</button>
+      <button class="btn btn-outline" onclick="loadQuestionBank(true)">Reload Sheet</button>
       <button class="btn btn-danger" onclick="clearCurrentPaper()">Clear Selected</button>
     </div>
   </div>
@@ -464,7 +464,7 @@
   </div>
 </div>
 
-<div id="pickerModal" class="modal-overlay">
+<div id="pickerModal" class="modal-overlay" onclick="if (event.target === this) closePicker();">
   <div class="modal">
     <div class="modal-header">
       <h3 id="modalTitle">Select Question for Q1</h3>
@@ -525,7 +525,11 @@
 <script>
   const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxAqIj-kUBQvrmMRc6zNXkenvhInGrX2irge1SEFEnlinfthnSay6l70Qffo44Nw9w/exec';
 
+  const STORAGE_SELECTIONS_KEY = 'ssc_islam_portal_v1';
+  const STORAGE_BANK_KEY = 'ssc_islam_bank_cache_v2';
+
   let questionBank = [];
+  let slotIndexMap = {}; // Instant lookup: "paper1_1" -> [questions...]
   let currentPaper = 'paper2';
   let currentMode = 'qp';
   let activeSlotIndex = null;
@@ -552,9 +556,14 @@
     { part: 2, strandDv: 'އިސްލާމީ ފިޤުހު', strandEn: 'Fiqh Choice 2 (Q23–Q25 • Answer 2 of 3)', indices: [22, 23, 24], pick: 2, instructionDv: 'ތިރީގައިވާ ތިން ސުވާލުން ދެ ސުވާލަށް ޖަވާބުދޭށެވެ!' }
   ];
 
+  // Close modal with Escape key
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closePicker();
+  });
+
   function restoreSavedState() {
     try {
-      const saved = localStorage.getItem('ssc_islam_portal_v1');
+      const saved = localStorage.getItem(STORAGE_SELECTIONS_KEY);
       if (!saved) return;
       const parsed = JSON.parse(saved);
       if (parsed.paper1 && parsed.paper1.length === 30) selections.paper1 = parsed.paper1;
@@ -564,7 +573,7 @@
 
   function saveState() {
     try {
-      localStorage.setItem('ssc_islam_portal_v1', JSON.stringify(selections));
+      localStorage.setItem(STORAGE_SELECTIONS_KEY, JSON.stringify(selections));
     } catch (e) {}
   }
 
@@ -602,34 +611,74 @@
     return { paper, qNum };
   }
 
-  async function loadQuestionBank() {
+  function indexQuestions(rawList) {
+    slotIndexMap = {};
+    questionBank = (rawList || []).map(q => {
+      const meta = parseQuestionMeta(q);
+      const item = { ...q, _paper: meta.paper, _qNum: meta.qNum };
+      if (meta.paper && meta.qNum) {
+        const key = meta.paper + '_' + meta.qNum;
+        if (!slotIndexMap[key]) slotIndexMap[key] = [];
+        slotIndexMap[key].push(item);
+      }
+      return item;
+    });
+  }
+
+  function loadCachedBankLocally() {
+    try {
+      const cached = localStorage.getItem(STORAGE_BANK_KEY);
+      if (!cached) return false;
+      const parsed = JSON.parse(cached);
+      if (!Array.isArray(parsed.questions) || parsed.questions.length === 0) return false;
+      indexQuestions(parsed.questions);
+      document.getElementById('statusText').innerHTML =
+        `<span class="badge badge-success">Ready (Cached)</span> Loaded <strong>${questionBank.length}</strong> questions — syncing latest in background...`;
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  async function loadQuestionBank(forceRefresh = false) {
     const statusEl = document.getElementById('statusText');
 
-    if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.indexOf('https://script.google.com/macros/s/AKfycbxAqIj-kUBQvrmMRc6zNXkenvhInGrX2irge1SEFEnlinfthnSay6l70Qffo44Nw9w/exec') !== -1) {
-      statusEl.innerHTML = '<span class="badge badge-warn">Setup Required</span> Paste your Google Apps Script Web App URL into <code>APPS_SCRIPT_URL</code> inside <code>index.html</code>.';
+    if (!APPS_SCRIPT_URL || !APPS_SCRIPT_URL.startsWith('https://script.google.com/')) {
+      statusEl.innerHTML = '<span class="badge badge-warn">Setup Required</span> Invalid Apps Script URL.';
       return;
     }
 
-    statusEl.innerHTML = '<span class="badge badge-info">Connecting...</span> Fetching GRADE9 &amp; GRADE10 questions from Google Sheet...';
+    if (forceRefresh || questionBank.length === 0) {
+      statusEl.innerHTML = '<span class="badge badge-info">Connecting...</span> Fetching GRADE9 &amp; GRADE10 questions from Google Sheet...';
+    }
 
     try {
-      const response = await fetch(APPS_SCRIPT_URL);
+      const url = forceRefresh ? `${APPS_SCRIPT_URL}?refresh=1&t=${Date.now()}` : APPS_SCRIPT_URL;
+      const response = await fetch(url);
       const result = await response.json();
 
       if (result.status !== 'success') {
         throw new Error(result.message || 'Unknown error from Apps Script');
       }
 
-      questionBank = (result.questions || []).map(q => {
-        const meta = parseQuestionMeta(q);
-        return { ...q, _paper: meta.paper, _qNum: meta.qNum };
-      });
+      indexQuestions(result.questions || []);
+
+      try {
+        localStorage.setItem(STORAGE_BANK_KEY, JSON.stringify({
+          ts: Date.now(),
+          questions: result.questions || []
+        }));
+      } catch (e) {}
 
       statusEl.innerHTML = `<span class="badge badge-success">Connected</span> Loaded <strong>${questionBank.length}</strong> questions from GRADE9 &amp; GRADE10.`;
       renderSlots();
     } catch (err) {
       console.error(err);
-      statusEl.innerHTML = `<span class="badge badge-warn">Connection Error</span> ${escapeHtml(err.message)}. Make sure the Apps Script is deployed with access set to "Anyone".`;
+      if (questionBank.length > 0) {
+        statusEl.innerHTML = `<span class="badge badge-warn">Offline Cache</span> Using <strong>${questionBank.length}</strong> cached questions (${escapeHtml(err.message)}).`;
+      } else {
+        statusEl.innerHTML = `<span class="badge badge-warn">Connection Error</span> ${escapeHtml(err.message)}. Make sure Apps Script is deployed with access set to "Anyone".`;
+      }
     }
   }
 
@@ -645,6 +694,34 @@
     currentMode = mode;
     document.getElementById('btnModeQP').classList.toggle('active', mode === 'qp');
     document.getElementById('btnModeMS').classList.toggle('active', mode === 'ms');
+    renderSlots();
+  }
+
+  function autoFillEmptySlots() {
+    if (questionBank.length === 0) {
+      alert('Question bank is still loading. Please wait a moment.');
+      return;
+    }
+    const list = selections[currentPaper];
+    const usedIds = new Set(list.filter(Boolean).map(q => q.id));
+    let filledCount = 0;
+
+    for (let i = 0; i < list.length; i++) {
+      if (list[i]) continue;
+      const candidates = (slotIndexMap[currentPaper + '_' + (i + 1)] || []).filter(q => !usedIds.has(q.id));
+      if (candidates.length > 0) {
+        const picked = candidates[Math.floor(Math.random() * candidates.length)];
+        list[i] = picked;
+        usedIds.add(picked.id);
+        filledCount++;
+      }
+    }
+
+    if (filledCount === 0) {
+      alert('All matching slots are already filled (or no matching questions exist for the remaining empty slots).');
+      return;
+    }
+    saveState();
     renderSlots();
   }
 
@@ -687,12 +764,14 @@
   }
 
   function renderSlotCard(i, q) {
+    const availableCount = (slotIndexMap[currentPaper + '_' + (i + 1)] || []).length;
     let html = `
       <div class="slot-card ${q ? 'filled' : ''}">
         <div class="slot-header">
           <div class="slot-title">
             <span>Question ${i + 1} (${i + 1} ވަނަ ސުވާލު)</span>
             ${q ? `<span class="badge badge-success">${q.marks} Marks</span>` : `<span class="badge badge-warn">Not Selected</span>`}
+            ${availableCount > 0 ? `<span class="badge badge-info">${availableCount} options</span>` : ''}
           </div>
           <div class="slot-actions">
             <button class="btn btn-primary" onclick="openPicker(${i})">
@@ -820,15 +899,14 @@
   function getSlotBaseQuestions() {
     const strict = document.getElementById('strictSlotMatch').checked;
     if (strict && activeSlotIndex !== null) {
-      const targetQNum = activeSlotIndex + 1;
-      return questionBank.filter(q => q._paper === currentPaper && q._qNum === targetQNum);
+      return slotIndexMap[currentPaper + '_' + (activeSlotIndex + 1)] || [];
     }
     return questionBank;
   }
 
   function openPicker(slotIndex) {
     if (questionBank.length === 0) {
-      alert('Question bank is not loaded yet. Please click Reload Sheet.');
+      alert('Question bank is still loading. Please wait 2 seconds or click Reload Sheet.');
       return;
     }
     activeSlotIndex = slotIndex;
@@ -997,6 +1075,19 @@
     renderSlots();
   }
 
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 1000);
+  }
+
   async function generateWord(type) {
     const list = selections[currentPaper];
     if (!list.some(Boolean)) {
@@ -1011,7 +1102,7 @@
 
     btnQP.disabled = true;
     btnMS.disabled = true;
-    activeBtn.textContent = 'Building from Google Doc Template...';
+    activeBtn.textContent = 'Generating Word File... Please wait';
 
     try {
       const breakdown = computePaperBreakdown();
@@ -1055,13 +1146,13 @@
       const blob = new Blob([bytes], {
         type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
       });
-      saveAs(blob, result.filename || 'SSC_Islam_Paper.docx');
+      downloadBlob(blob, result.filename || 'SSC_Islam_Paper.docx');
 
     } catch (err) {
       console.error(err);
       alert(
         'Download error: ' + err.message +
-        '\n\nMake sure you saved appsscript.json, ran authorizePermissions (checking all boxes), and deployed a NEW VERSION in Apps Script.'
+        '\n\nMake sure you saved Code.gs, ran authorizePermissions once, and deployed a NEW VERSION in Apps Script.'
       );
     } finally {
       btnQP.disabled = false;
@@ -1070,9 +1161,11 @@
     }
   }
 
+  // Boot instantly from local cache, then sync latest sheet data
   restoreSavedState();
+  loadCachedBankLocally();
   renderSlots();
-  loadQuestionBank();
+  loadQuestionBank(false);
 </script>
 </body>
 </html>
